@@ -29,6 +29,29 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     11000.539,
   )
 
+  addAch(
+    "Tabloid Addiction+",
+    "Click on the <b>news ticker 100 times.</b><q>Are you sure that the News Ticker is Youtube?</q>",
+    [27, 7],
+    "normal",
+    11000.244,
+  )
+
+  addAch(
+    "Doomscroller",
+    "Click on the <b>News Ticker 200 times.</b><q>There's no scroll button! Why is this achievement called doomscroller??</q>",
+    [27, 7],
+    "normal",
+    11000.245
+  )
+
+  addAch(
+    "Cursed Fever",
+    "Get a <b>Cursed Finger</b> effect.<q>If symptoms persist, consult your doctor.</q>",
+    [15, 5],
+    19990.596
+  )
+
   //Shadow Achievements
   addAch(
     "Party Frenzy",
@@ -78,18 +101,37 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     35000.265
   );
 
+  addAch(
+    "A Really Good Reader",
+    "Click on the <b>news ticker 500 times.</b><q>Read all of the headlines yet? It looks like you'll get bored reading it soon.</q>",
+    [22, 12],
+    "shadow",
+    36000.368
+  )
+
   Game.registerHook("check", function () {
     //Init vars
     const modTickers = window.JRM_EGE_Modules.tickers || [];
     
     //Normal Achievements
-
     if (Game.cookiesEarned >= 437) {
       Game.Win("Oddly Specific")
     }
 
     if (modTickers.includes(Game.Ticker)) {
       Game.Win("Breaking News!");
+    }
+
+    if (Game.TickerClicks >= 100) {
+      Game.Win("Tabloid Addiction+")
+    }
+
+    if (Game.TickerClicks >= 200) {
+      Game.Win("Doomscroller")
+    }
+
+    if (Game.hasBuff("Cursed Finger")) {
+      Game.Win("Cursed Fever")
     }
 
     //Shadow Achievements
@@ -133,6 +175,9 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
 
     if (Game.cookieClicks === 0 && Game.cookiesEarned === 1000000000 && Game.ascensionMode === 1) {
       Game.Win("Really True Neverclick")
+    }
+    if (Game.TickerClicks >= 500) {
+      Game.Win("A Really Good Reader")
     }
   })
 }
