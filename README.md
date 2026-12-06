@@ -14,5 +14,8 @@ And **MORE** Soon!
 
 # Changelog
 
-- 0.0.1 = Initialized mod
-- 0.0.2 = Added News Tickers & Achievements
+## 0.0.2 
+Added News Tickers & Achievements
+
+## 0.0.1 
+- Initialized mod
