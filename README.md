@@ -9,13 +9,13 @@ Expands the Middle/End Game for Cookie Clicker! No need to get bored now
 
 And **MORE** Soon!
 
-# Dev Notes
-- Mod isnt loadable yet, will work into it.
-
 # Changelog
 
+## 0.0.3
+- Added loading mods
+
 ## 0.0.2 
-Added News Tickers & Achievements
+- Added News Tickers & Achievements
 
 ## 0.0.1 
 - Initialized mod
