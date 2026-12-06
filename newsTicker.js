@@ -74,32 +74,32 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
       }
 
       if (Game.cookiesEarned >= 10000) {
-        list.push("News: The Supreme Court debates whether adding the JRM_EGE mod was a good idea."),
-        list.push("News: 'I love cookies,' says celebrity who craves cookies every morning."),
-        list.push("News: Some people say that JRM_EGE was a waste of time. Violence escalates."),
-        list.push("News: Man says 'it's just a dream'. Everyone thinks he's crazy."),
-        list.push(`News: An influencer is trying to find a weakness in ${baker}'s cookies to post a video about it.`),
-        list.push("Today is Cookie Day!"),
-        list.push("The Earth is made of chocolate."),
-        list.push("News: Cookies now more popular than vegetables. Nobody surprised."),
-        list.push("News: Scientists discover traces of cookies in the atmosphere."),
-        list.push("News: International cookie reserves reach record highs."),
-        list.push("News: Moon found suspiciously covered in cookies."),
-        list.push("News: Researchers confirm cookies may be addictive. Bakers rejoice."),
-        list.push(`News: ${baker} refuses to explain where the cookies come from.`),
-        list.push("News: Cookie shortage solved by making more cookies."),
-        list.push("News: Experts warn cookie economy may be getting out of hand."),
-        list.push("News: Local theorist claims the moon is made of cheese. Public remains unconvinced."),
-        list.push("News: Local person says they hate cookies. Public reaction unfavorable."),
-        list.push("News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing."),
-        list.push(`News: ${baker} describes news ticker as YouTube. Researchers agree. YouTube disagrees.`),
-        list.push(`News: ${baker} reaches 7.3 unsectrigquinquagunsexillion cookies. Scientists refuse to pronounce the number.`),
-        list.push("This news ticker text is a part of News Expansion Mod."),
-        list.push("News: Chocolate mines caused cookies to be more popular than vegetables. Nobody surprised."),
-        list.push(`News: Fruits are being overshadowed by cookies. Person #${rand(10000)} said 'Not good.'`),
-        list.push(`News: Every food is now overshadowed by cookies. Cause: ${baker}'s bakery.`),
-        list.push("Weird newborn spotted, 'it's really normal', says doctor."),
-        list.push(`News: Local mod developer discovers that random numbers and random topics make headlines feel alive. Ticker click rate increases by ${rand(437)}%.`),
+        list.push("News: The Supreme Court debates whether adding the JRM_EGE mod was a good idea.");
+        list.push("News: 'I love cookies,' says celebrity who craves cookies every morning.");
+        list.push("News: Some people say that JRM_EGE was a waste of time. Violence escalates.");
+        list.push("News: Man says 'it's just a dream'. Everyone thinks he's crazy.");
+        list.push(`News: An influencer is trying to find a weakness in ${baker}'s cookies to post a video about it.`);
+        list.push("Today is Cookie Day!");
+        list.push("The Earth is made of chocolate.");
+        list.push("News: Cookies now more popular than vegetables. Nobody surprised.");
+        list.push("News: Scientists discover traces of cookies in the atmosphere.");
+        list.push("News: International cookie reserves reach record highs.");
+        list.push("News: Moon found suspiciously covered in cookies.");
+        list.push("News: Researchers confirm cookies may be addictive. Bakers rejoice.");
+        list.push(`News: ${baker} refuses to explain where the cookies come from.`);
+        list.push("News: Cookie shortage solved by making more cookies.");
+        list.push("News: Experts warn cookie economy may be getting out of hand.");
+        list.push("News: Local theorist claims the moon is made of cheese. Public remains unconvinced.");
+        list.push("News: Local person says they hate cookies. Public reaction unfavorable.");
+        list.push("News: Witness's keyboard suffers catastrophic failure. W, R, and most vowels missing.");
+        list.push(`News: ${baker} describes news ticker as YouTube. Researchers agree. YouTube disagrees.`);
+        list.push(`News: ${baker} reaches 7.3 unsectrigquinquagunsexillion cookies. Scientists refuse to pronounce the number.`);
+        list.push("This news ticker text is a part of News Expansion Mod.");
+        list.push("News: Chocolate mines caused cookies to be more popular than vegetables. Nobody surprised.");
+        list.push(`News: Fruits are being overshadowed by cookies. Person #${rand(10000)} said 'Not good.'`);
+        list.push(`News: Every food is now overshadowed by cookies. Cause: ${baker}'s bakery.`);
+        list.push("Weird newborn spotted, 'it's really normal', says doctor.");
+        list.push(`News: Local mod developer discovers that random numbers and random topics make headlines feel alive. Ticker click rate increases by ${rand(437)}%.`);
       }
       if (Game.cookiesEarned >= 1000000) {
         list.push(`News: Economists confirm ${baker}'s bakery now outproduces several small nations.`);
@@ -148,6 +148,7 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
         }
       }
 
+      window.JRM_EGE_Modules.tickers = list;
 
       return list
   })
