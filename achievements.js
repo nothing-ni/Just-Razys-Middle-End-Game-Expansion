@@ -1,0 +1,109 @@
+window.JRM_EGE_Modules = window.JRM_EGE_Modules || {}
+
+window.JRM_EGE_Modules.initAchievements = function (mod) {
+  const createdAchievements = [];
+
+  function addAch(name, desc, icon = [0, 0], pool = "", order = 0) {
+    const ach = new Game.Achievement(name, desc, icon);
+    ach.baseDesc = desc;
+    ach.ddesc = desc;
+    if (pool) ach.pool = pool; // Use "shadow" for shadow achievements
+    if (order) ach.order = order;
+    return ach;
+  }
+
+  //Normal Achievements
+  addAch(
+    "Oddly Specific",
+    "Have <b>437 cookies</b> in your bank.<q>Why 437? We dont know.</q>",
+    [17, 5],
+    "normal",
+    500000.640
+  )
+
+  addAch(
+    "Breaking News!",
+    "Read a headline from <b>Just Razy's Middle/End Game Expansion.</b><q>A massive QoL for the News Tickers out there!</q>",
+    [27, 7],
+    "normal",
+    11000.539,
+  )
+
+  //Shadow Achievements
+  addAch(
+    "Party Frenzy",
+    "Have <b>all frenzies at once.</b><q>Holy macaroni, how is this possible??</q>",
+    [27, 6],
+    "shadow",
+    100000.325
+  )
+
+  addAch(
+    "Hardcore Mode",
+    "Reach <b>1 million cookies</b> without <b>any upgrades or buildings.</b><q>How is your hand still alive at this point?</q>",
+    [12, 6],
+    "shadow",
+    35000.263
+  )
+
+  addAch(
+    "True Clicker",
+    "Reach <b>1 billion cookies</b> in Born Again mode with <b>no buildings</b> (upgrades allowed).<q>Who needs grandmas when you have carpal tunnel?</q>",
+    [0, 14],
+    "shadow",
+    35000.264
+  );
+
+  addAch(
+    "Golden Salvation",
+    "Click <b>77 Golden Cookies</b> during a single Born Again run with <b>0 buildings and 0 upgrades</b>.<q>Praying to RNGesus for another Lucky! drop.</q>",
+    [10, 14],
+    "shadow",
+    100000.326
+  );
+
+  addAch(
+    "No-Help Ascension",
+    "Ascend with at least <b>1 Prestige level</b> in Born Again mode without ever buying an upgrade.<q>Pure willpower, zero shortcuts.</q>",
+    [21, 6],
+    "shadow",
+    35000.265
+  );
+
+  Game.registerHook("check", function () {
+    //Init vars
+    const modTickers = window.JRM_EGE_Modules.tickers || [];
+    
+    //Normal Achievements
+
+    if (Game.cookiesEarned >= 437) {
+      Game.Win("Oddly Specific")
+    }
+
+    if (modTickers.includes(Game.Ticker)) {
+      Game.Win("Breaking News!");
+    }
+
+    //Shadow Achievements
+    if (Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1 && Game.cookiesEarned >= 1000000) {
+      Game.Win("Hardcore Mode")
+    }
+
+    if (Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1 && Game.cookiesEarned >= 1000000000) {
+      Game.Win("True Clicker")
+    }
+
+    if (Game.goldenClicksLocal >= 77 && Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1) {
+      Game.Win("Golden Salvation")
+    }
+
+    if (Game.UpgradesOwned === 0 && Game.ascensionMode === 1) {
+      const chipsOnAscend = Math.floor(
+        Game.HowMuchPrestige(Game.cookiesReset + Game.cookiesEarned) - Game.HowMuchPrestige(Game.cookiesReset)
+      );
+      if (chipsOnAscend >= 1) {
+        Game.Win("No-Help Ascension")
+      }
+    }
+  })
+}
