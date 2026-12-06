@@ -32,7 +32,7 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
   //Shadow Achievements
   addAch(
     "Party Frenzy",
-    "Have <b>all frenzies at once.</b><q>Holy macaroni, how is this possible??</q>",
+    "Have <b>all frenzies at once. </b> (Including Dragonflight and Dragon Harvest)<q>Holy macaroni, how is this possible??</q>",
     [27, 6],
     "shadow",
     100000.325
@@ -63,6 +63,14 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
   );
 
   addAch(
+    "Really True Neverclick",
+    "Make <b>1 billion</b> cookies with <b>no</b> cookie clicks. <q>Boy, i am really lazy to click./q>",
+    [12, 0],
+    "shadow",
+    31000.079
+  )
+
+  addAch(
     "No-Help Ascension",
     "Ascend with at least <b>1 Prestige level</b> in Born Again mode without ever buying an upgrade.<q>Pure willpower, zero shortcuts.</q>",
     [21, 6],
@@ -85,6 +93,23 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     }
 
     //Shadow Achievements
+    // Inside Game.registerHook("check", function () { ... })
+    const allFrenzies = [
+      "Frenzy",
+      "Click frenzy",
+      "Elder frenzy",
+      "Dragon Harvest",
+      "Dragonflight"
+    ];
+
+    const hasBuildingSpecial = Object.values(Game.buffs).some(
+      (buff) => buff.type && buff.type.name === "building buff"
+    );
+
+    if (allFrenzies.every((name) => Game.hasBuff(name)) && hasBuildingSpecial) {
+      Game.Win("Party Frenzy");
+    }
+
     if (Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1 && Game.cookiesEarned >= 1000000) {
       Game.Win("Hardcore Mode")
     }
@@ -104,6 +129,10 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
       if (chipsOnAscend >= 1) {
         Game.Win("No-Help Ascension")
       }
+    }
+
+    if (Game.cookieClicks === 0 && Game.cookiesEarned === 1000000000 && Game.ascensionMode === 1) {
+      Game.Win("Really True Neverclick")
     }
   })
 }
