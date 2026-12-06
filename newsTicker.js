@@ -100,6 +100,7 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
         list.push(`News: Every food is now overshadowed by cookies. Cause: ${baker}'s bakery.`);
         list.push("Weird newborn spotted, 'it's really normal', says doctor.");
         list.push(`News: Local mod developer discovers that random numbers and random topics make headlines feel alive. Ticker click rate increases by ${rand(437)}%.`);
+        list.push(`News: ${baker} greets the press with "Hello everybody, my name is Welcome," immediately pauses, and asks "...wait what??"`);
       }
       if (Game.cookiesEarned >= 1000000) {
         list.push(`News: Economists confirm ${baker}'s bakery now outproduces several small nations.`);
