@@ -10,4 +10,8 @@ https://chromewebstore.google.com/detail/yet-another-cookie-clicke/phnpkckppepel
 Go on Options, scroll down until you see the Mods Category
 Press Manage Mods, then paste in this:
 
+## Name:
+JRM_EGE
+
+## Link/URL:
 https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion/JRM_EGE%20Main.js"
