@@ -14,4 +14,4 @@ Press Manage Mods, then paste in this:
 JRM_EGE
 
 ## Link/URL:
-https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion/JRM_EGE%20Main.js"
+https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion/JRM_EGE%20Main.js
