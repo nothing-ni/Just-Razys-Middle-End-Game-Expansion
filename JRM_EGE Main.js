@@ -35,7 +35,7 @@ function loadScriptsInParallel(filenames, onAllLoaded) {
       if (completed === filenames.length) {
         onAllLoaded();
       }
-    });
+    };
   }
 }
 
