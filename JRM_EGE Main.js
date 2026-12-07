@@ -1,5 +1,5 @@
 const LastCompatibleVersion = 2.058;
-const baseUrl = "https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion/"; // update if your repo name differs
+const baseUrl = "https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion"; // update if your repo name differs
 
 var JRM_EGE = {
   baseUrl: baseUrl,
@@ -30,7 +30,7 @@ function loadScriptsInParallel(filenames, onAllLoaded) {
 
   let completed = 0;
   for (const file of filenames) {
-    loadExtraScript(baseUrl + file, () => {
+    loadExtraScriptbaseUrl + "/" + file + "?v=" + Date.now(), () => {
       completed++;
       if (completed === filenames.length) {
         onAllLoaded();
