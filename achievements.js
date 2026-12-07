@@ -179,7 +179,7 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     }
 
     if (Game.cookieClicks >= 50000) {
-      Game.Win("Click Maniac)
+      Game.Win("Click Maniac")
     }
 
     if (Game.cookiesEarned >= 1e18) {
