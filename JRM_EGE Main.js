@@ -40,7 +40,7 @@ function loadScriptsInParallel(filenames, onAllLoaded) {
 }
 
 loadScriptsInParallel(["achievements.js", "newsTickers.js"], function () {
-  Game.registerMod("JRM_EGE", {
+  Game.registerMod("jrm_ege", {
     init: function () {
       if (Game.version !== LastCompatibleVersion) {
         const warningMsg = `This version of JRM/EGE might be unstable, since you're playing on version ${Game.version}. Version ${LastCompatibleVersion} is the most stable. Use this at your own risk—bugs, shifts, or something else might happen...`;
