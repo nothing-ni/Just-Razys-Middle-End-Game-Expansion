@@ -52,6 +52,29 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     19990.596
   )
 
+  addAch(
+    "Perfectly Balanced",
+    "Own the <b>exact same number</b> of every building (at least 100 of each).<q>As all bakeries should be.</q>",
+    [2, 7],
+    "normal",
+    7000.065
+  )
+
+  addAch(
+    "Click Maniac",
+    "Click the Big Cookie <b>50,000 times</b>.<q>Your mouse button is filing a formal complaint.</q>",
+    [0, 35],
+    "normal",
+    1050.033
+  )
+
+  addAch(
+    "Modded & Proud",
+    "Bake <b>1 quintillion cookies</b> with JRM/EGE active.<q>Vanilla is great, but extra toppings are better.</q>",
+    [11, 5],
+    100.10
+  )
+
   //Shadow Achievements
   addAch(
     "Party Frenzy",
@@ -109,6 +132,22 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     36000.368
   )
 
+  addAch(
+    "Really Perfectly Balanced",
+    "Own the <b>exact same number</b> of every building (at least 100 of each) in Born Again mode.<q>Serious dedication out there!</q>",
+    [2, 7],
+    "shadow",
+    30000.208
+  )
+
+  addAch(
+    "Penny Pincher",
+    "Have at least <b>1 trillion cookies</b> in your bank while spending less than <b>1 million</b> on buildings.<q>Hoarding level: dragon.</q>",
+    [32, 4],
+    "shadow",
+    36000.368
+  )
+
   Game.registerHook("check", function () {
     //Init vars
     const modTickers = window.JRM_EGE_Modules.tickers || [];
@@ -132,6 +171,19 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
 
     if (Game.hasBuff("Cursed Finger")) {
       Game.Win("Cursed Fever")
+    }
+    
+    const amounts = Game.ObjectsById.map((b) => b.amount);
+    if (amounts[0] >= 100 && amounts.every((a) => a === amounts[0])) {
+      Game.Win("Perfectly Balanced");
+    }
+
+    if (Game.cookieClicks >= 50000) {
+      Game.Win("Click Maniac)
+    }
+
+    if (Game.cookiesEarned >= 1e18) {
+      Game.Win("Modded & Proud")
     }
 
     //Shadow Achievements
@@ -176,8 +228,22 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     if (Game.cookieClicks === 0 && Game.cookiesEarned === 1000000000 && Game.ascensionMode === 1) {
       Game.Win("Really True Neverclick")
     }
+    
     if (Game.TickerClicks >= 500) {
       Game.Win("A Really Good Reader")
+    }
+
+    if ((Game.cookies >= 1e12 && Game.cookiesEarned - Game.cookies < 1e6) && Game.ascensionMode === 1) {
+      Game.Win("Penny Pincher")
+    }
+
+    //Nested Check Achievements
+    const amounts = Game.ObjectsById.map((b) => b.amount);
+    if (amounts[0] >= 100 && amounts.every((a) => a === amounts[0])) {
+      Game.Win("Perfectly Balanced");
+      if (Game.ascensionMode === 1) {
+        Game.Win("Really Perfectly Balanced");
+      }
     }
   })
 }
