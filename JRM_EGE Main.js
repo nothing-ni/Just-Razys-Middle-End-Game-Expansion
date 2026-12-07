@@ -30,12 +30,12 @@ function loadScriptsInParallel(filenames, onAllLoaded) {
 
   let completed = 0;
   for (const file of filenames) {
-    loadExtraScriptbaseUrl + "/" + file + "?v=" + Date.now(), () => {
+    loadExtraScript(baseUrl + "/" + file + "?v=" + Date.now(), () => {
       completed++;
       if (completed === filenames.length) {
         onAllLoaded();
       }
-    };
+    });
   }
 }
 
