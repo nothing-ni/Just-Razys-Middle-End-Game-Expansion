@@ -238,8 +238,8 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
     }
 
     //Nested Check Achievements
-    const amounts = Game.ObjectsById.map((b) => b.amount);
-    if (amounts[0] >= 100 && amounts.every((a) => a === amounts[0])) {
+    const amts = Game.ObjectsById.map((b) => b.amount);
+    if (amts[0] >= 100 && amts.every((a) => a === amts[0])) {
       Game.Win("Perfectly Balanced");
       if (Game.ascensionMode === 1) {
         Game.Win("Really Perfectly Balanced");
