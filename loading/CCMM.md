@@ -23,4 +23,4 @@ Paste these **separate items**:
 ## Some Important Notes
 - If the mod updated recently, **save your file, press `ALT+F4`, wait a couple of minutes, then reopen your browser.**
 - Looking through `achievements.js` is *kinda cheating*—**spoiler alert, read at your own risk!**
-- If you went to **another cookie clicker website** besides `orteil.dashnet.org`, the **CCMM method wont work**, only `orteil.dashnet.org` **will work**.
+- If you are on **any Cookie Clicker website other than `orteil.dashnet.org`**, the **CCMM method will not work**—only `orteil.dashnet.org` is supported (use `bookmarklet.js` or `console.js` on other mirrors).
