@@ -4,7 +4,7 @@ const baseUrl = "https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansi
 var JRM_EGE = {
   baseUrl: baseUrl,
   branch: "Main-",
-  version: "0.0.3",
+  version: "0.0.4",
 };
 
 window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
