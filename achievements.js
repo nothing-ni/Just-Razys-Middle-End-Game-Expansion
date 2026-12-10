@@ -3,10 +3,12 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {}
 window.JRM_EGE_Modules.initAchievements = function (mod) {
   const createdAchievements = [];
 
-  function addAch(name, desc, icon = [0, 0], pool = "", order = 0) {
+  function addAch(name, desc, icon = [0, 0], pool = "", order = 0, link = "") {
     const ach = new Game.Achievement(name, desc, icon);
     ach.baseDesc = desc;
     ach.ddesc = desc;
+
+    if (link) ach.icon.push(link)
     if (pool) ach.pool = pool; // Use "shadow" for shadow achievements
     if (order) ach.order = order;
     return ach;
@@ -15,10 +17,11 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
   //Normal Achievements
   addAch(
     "Oddly Specific",
-    "Have <b>437 cookies</b> in your bank.<q>Why 437? We dont know.</q>",
-    [17, 5],
+    "Have <b>437 or more cookies</b> in your bank.<q>Why 437? We dont know.</q>",
+    [0, 1],
     "normal",
-    500000.640
+    500000.640,
+    "https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion/assets/spritesheet.png"
   )
 
   addAch(
@@ -149,101 +152,62 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
   )
 
   Game.registerHook("check", function () {
-    //Init vars
     const modTickers = window.JRM_EGE_Modules.tickers || [];
-    
-    //Normal Achievements
-    if (Game.cookiesEarned >= 437) {
-      Game.Win("Oddly Specific")
-    }
+    const inBornAgain = Game.ascensionMode === 1;
 
-    if (modTickers.includes(Game.Ticker)) {
-      Game.Win("Breaking News!");
-    }
+    // Normal Achievements
+    if (Math.floor(Game.cookies) >= 437) Game.Win("Oddly Specific");
+    if (modTickers.includes(Game.Ticker)) Game.Win("Breaking News!");
+    if (Game.TickerClicks >= 100) Game.Win("Tabloid Addiction+");
+    if (Game.TickerClicks >= 200) Game.Win("Doomscroller");
+    if (Game.hasBuff("Cursed Finger")) Game.Win("Cursed Fever");
+    if (Game.cookieClicks >= 50000) Game.Win("Click Maniac");
+    if (Game.cookiesEarned >= 1e18) Game.Win("Modded & Proud");
 
-    if (Game.TickerClicks >= 100) {
-      Game.Win("Tabloid Addiction+")
-    }
-
-    if (Game.TickerClicks >= 200) {
-      Game.Win("Doomscroller")
-    }
-
-    if (Game.hasBuff("Cursed Finger")) {
-      Game.Win("Cursed Fever")
-    }
-    
-    const amounts = Game.ObjectsById.map((b) => b.amount);
-    if (amounts[0] >= 100 && amounts.every((a) => a === amounts[0])) {
+    // Building Balance (Normal + Shadow)
+    const amts = Game.ObjectsById.map((b) => b.amount);
+    if (amts[0] >= 100 && amts.every((a) => a === amts[0])) {
       Game.Win("Perfectly Balanced");
+      if (inBornAgain) Game.Win("Really Perfectly Balanced");
     }
 
-    if (Game.cookieClicks >= 50000) {
-      Game.Win("Click Maniac")
-    }
-
-    if (Game.cookiesEarned >= 1e18) {
-      Game.Win("Modded & Proud")
-    }
-
-    //Shadow Achievements
-    // Inside Game.registerHook("check", function () { ... })
-    const allFrenzies = [
-      "Frenzy",
-      "Click frenzy",
-      "Elder frenzy",
-      "Dragon Harvest",
-      "Dragonflight"
-    ];
-
+    // Shadow Achievements
+    const allFrenzies = ["Frenzy", "Click frenzy", "Elder frenzy", "Dragon Harvest", "Dragonflight"];
     const hasBuildingSpecial = Object.values(Game.buffs).some(
       (buff) => buff.type && buff.type.name === "building buff"
     );
-
     if (allFrenzies.every((name) => Game.hasBuff(name)) && hasBuildingSpecial) {
       Game.Win("Party Frenzy");
     }
 
-    if (Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1 && Game.cookiesEarned >= 1000000) {
-      Game.Win("Hardcore Mode")
+    if (inBornAgain && Game.BuildingsOwned === 0) {
+      if (Game.UpgradesOwned === 0 && Game.cookiesEarned >= 1e6) Game.Win("Hardcore Mode");
+      if (Game.cookiesEarned >= 1e9) Game.Win("True Clicker");
+      if (Game.UpgradesOwned === 0 && Game.goldenClicksLocal >= 77) Game.Win("Golden Salvation");
     }
 
-    if (Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1 && Game.cookiesEarned >= 1000000000) {
-      Game.Win("True Clicker")
+    if (inBornAgain && Game.cookieClicks === 0 && Game.cookiesEarned >= 1e9) {
+      Game.Win("Really True Neverclick");
     }
 
-    if (Game.goldenClicksLocal >= 77 && Game.UpgradesOwned === 0 && Game.BuildingsOwned === 0 && Game.ascensionMode === 1) {
-      Game.Win("Golden Salvation")
-    }
+    if (Game.TickerClicks >= 500) Game.Win("A Really Good Reader");
 
-    if (Game.UpgradesOwned === 0 && Game.ascensionMode === 1) {
+    if (inBornAgain && Game.cookies >= 1e12 && (Game.cookiesEarned - Game.cookies) < 1e6) {
+      Game.Win("Penny Pincher");
+    }
+  });
+
+  // Triggered when the player actually ascends
+  const origAscend = Game.Ascend;
+  Game.Ascend = function (bypass) {
+    if (Game.ascensionMode === 1 && Game.UpgradesOwned === 0) {
       const chipsOnAscend = Math.floor(
         Game.HowMuchPrestige(Game.cookiesReset + Game.cookiesEarned) - Game.HowMuchPrestige(Game.cookiesReset)
       );
       if (chipsOnAscend >= 1) {
-        Game.Win("No-Help Ascension")
+        Game.Win("No-Help Ascension");
       }
     }
-
-    if (Game.cookieClicks === 0 && Game.cookiesEarned === 1000000000 && Game.ascensionMode === 1) {
-      Game.Win("Really True Neverclick")
-    }
-    
-    if (Game.TickerClicks >= 500) {
-      Game.Win("A Really Good Reader")
-    }
-
-    if ((Game.cookies >= 1e12 && Game.cookiesEarned - Game.cookies < 1e6) && Game.ascensionMode === 1) {
-      Game.Win("Penny Pincher")
-    }
-
-    //Nested Check Achievements
-    const amts = Game.ObjectsById.map((b) => b.amount);
-    if (amts[0] >= 100 && amts.every((a) => a === amts[0])) {
-      Game.Win("Perfectly Balanced");
-      if (Game.ascensionMode === 1) {
-        Game.Win("Really Perfectly Balanced");
-      }
-    }
-  })
+    return origAscend.apply(this, arguments);
+  };
 }
