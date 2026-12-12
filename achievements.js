@@ -113,7 +113,7 @@ window.JRM_EGE_Modules.initAchievements = function (mod) {
 
   addAch(
     "Really True Neverclick",
-    "Make <b>1 billion</b> cookies with <b>no</b> cookie clicks. <q>Boy, i am really lazy to click./q>",
+    "Make <b>1 billion</b> cookies with <b>no</b> cookie clicks. <q>Boy, i am really lazy to click.</q>",
     [12, 0],
     "shadow",
     31000.079
