@@ -34,7 +34,7 @@ window.JRM_EGE_Modules.heavenlyUpgrades = function () {
   function makeHeavenly(name, desc, price, icon, pos, parents = []) {
     if (Game.Upgrades[name]) return Game.Upgrades[name];
     const upg = new Game.Upgrade(name, desc, price, icon);
-    upg.pool = 'prestige';
+    upg.pool = "prestige";
     upg.heavenly = true;
     upg.pos = pos;
     upg.parents = parents.map(p => Game.Upgrades[p]).filter(Boolean);
