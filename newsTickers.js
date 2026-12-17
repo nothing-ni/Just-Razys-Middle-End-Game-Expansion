@@ -7,7 +7,7 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
       const baker = Game.bakeryName
 
       let list = [
-
+        "You are here, alone, in a normal world. Maybe try baking some cookies?"
       ]
 
       //Conditional: Buildings
@@ -44,9 +44,11 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
         }
         if (Game.Objects["Farm"].level === 1) {
           list.push(`News: ${baker} confused, doesnt know how to level up the Farm. Everyone else also confused.`);
-          list.push(`News: ${baker} patienly waiting for 2 Sugar Lumps to grow, to level up his farm.`);
+          list.push(`News: ${baker} patienly waiting for 2 more Sugar Lumps to grow, to level up his farm.`);
+          list.push(`News: 'Juicy queenbeet impossible at this level', says farmer.`);
+        } else {
+          list.push(`News: ${baker} patienly waiting for ${1 * Game.Objects["Farm"].level - Game.lumps} more Sugar Lumps to grow, to level up his level ${Game.Objects["Farm"].level} farm.`);
         }
-        list.push(`News: ${baker} discovers agriculture, will approximately take ${randInt(1, 5)} hours to get Thumbcorn seed.`);
       }
 
       if (Game.Objects["Wizard tower"].amount >= 1) {
@@ -56,7 +58,7 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
       }
 
       if (Game.Objects["Factory"].amount >= 50) {
-        list.push(`News: ${baker} reaches 50 factories. Dungeon remains missing.`);
+        list.push(`News: ${baker} reaches ${Game.Objects["Factory"].amount} factories. Dungeon remains missing.`);
         list.push(`News: Cookie production increases by ${rand(300)}%. Dungeon production unchanged.`);
         list.push(`News: 'When will Dungeons release?' asks person #${rand(1000)}.`);
       }
@@ -106,7 +108,7 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
         list.push(`News: Economists confirm ${baker}'s bakery now outproduces several small nations.`);
         list.push(`${rand(100)} stock investors want to invest in ${baker}'s bakery.`);
         list.push(`News: ${baker}'s bakery officially becomes a multi-million cookie enterprise.`);
-        list.push(`News: Interviewing ${baker} coming soon, asking what inspired them to bake cookies.`);
+        list.push(`News: Interviewing ${baker} coming soon.`);
       }
       if (Game.cookiesEarned >= 1000000000) {
         list.push(`News: Economists confirm ${baker}'s bakery is now like a multi-billion dollar company.`);
@@ -120,7 +122,7 @@ window.JRM_EGE_Modules.initNewsTickers = function (mod) {
       if (Game.cookiesEarned >= 1000000000000) {
         list.push(`News: Scientists now confirm ${baker}'s bakery exceeds every single multi-billion dollar company.`);
         list.push(`News: ${baker}'s bakery has enough cookies to fill ${rand(10)} Olympic swimming pools.`);
-        list.push(`News: Don't miss tonight's interview with ${baker}, asking how they made ${Beautify(Game.cookiesEarned)} cookies.`);
+        list.push(`News: Don't miss tonight's interview with ${baker}, 'How did you make ${Beautify(Game.cookiesEarned)} cookies?'.`);
         list.push(`News: ${baker}'s bakery has enough cookies to stack to the moon ${rand(50)} times.`);
         list.push(`News: ${baker}'s bakery has enough cookies to stack them. Taller than ${randInt(2, 50)} Eiffel Towers.`)
       }
