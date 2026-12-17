@@ -70,12 +70,12 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
     [0, 1],
     "normal",
     500000.640,
-    "https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion/assets/spritesheet.png"
+    "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion/assets/spritesheet.png"
   )
 
   makeJrmAchievement(
     "Breaking News!",
-    "Read a headline from <b>Just Razy's Middle/End Game Expansion.</b><q>A massive QoL for the News Tickers out there!</q>",
+    "Read a headline from <b>Razy's Middle/End Game Expansion.</b><q>A massive QoL for the News Tickers out there!</q>",
     [27, 7],
     "normal",
     11000.539,
@@ -200,10 +200,31 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
     "shadow",
     36000.368
   )
+
+  makeJrmAchievement(
+    "Speed Baking IV",
+    "Bake 1M cookies in <b>on/under 6m 40s</b>.<q>Like this is a world record thing, if its like less than 6m 50s, bro should join Speedrun.com.</q>",
+    [0, 0],
+    "shadow",
+    30600.096,
+    "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion/assets/spritesheet.png"
+  )
+
+  makeJrmAchievement(
+    "Speed Baking V",
+    "Bake 1M cookies in <b>on/under 3m 46s</b>.<q>Like heres the thing, i dont know if your cheating or not, but if you are not cheating, go touch some grass or join Speedrun.com.</q>",
+    [0, 1],
+    "shadow",
+    30600.097,
+    "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion/assets/spritesheet.png"
+  )  
+
+  
     // 2. Checks
     Game.registerHook("check", function () {
       const modTickers = window.JRM_EGE_Modules.tickers || [];
       const inBornAgain = Game.ascensionMode === 1;
+      const elapsedMs = Date.now() - Game.startDate;
 
       // Normal Achievements
       if (Math.floor(Game.cookies) >= 437) Game.Win("Oddly Specific");
@@ -244,6 +265,18 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
 
       if (inBornAgain && Game.cookies >= 1e12 && (Game.cookiesEarned - Game.cookies) < 1e6) {
         Game.Win("Penny Pincher");
+      }
+
+      if (inBornAgain && Game.cookiesEarned >= 1e6) {
+        // 6m 50s = 400,000 ms
+        if (elapsedMs <= 410000) {
+          Game.Win("Speed Baking IV");
+        }
+
+        // 3m 46s = 226,000 ms
+        if (elapsedMs <= 226000) {
+          Game.Win("Speed Baking V");
+        }
       }
     });
 
