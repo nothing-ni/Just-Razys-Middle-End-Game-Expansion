@@ -66,7 +66,7 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
   const version =
     (JRM_EGE && (JRM_EGE.version || JRM_EGE.verison)) || "0.0.1";
   const ccSheet =
-    `https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion/assets/spritesheet${version}.png`;
+    `https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion/assets/spritesheets/achievements/spritesheet${version}.png`;
     
   //Normal Achievements
   makeJrmAchievement(
