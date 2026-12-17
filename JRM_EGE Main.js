@@ -1,5 +1,5 @@
 const LastCompatibleVersion = 2.058;
-const baseUrl = "https://nothing-ni.github.io/Just-Razys-Middle-End-Game-Expansion";
+const baseUrl = "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion";
 
 var JRM_EGE = {
   baseUrl: baseUrl,
