@@ -1,3 +1,4 @@
+//variables
 const LastCompatibleVersion = 2.058;
 const baseUrl = "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion";
 
