@@ -213,7 +213,7 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
   makeJrmAchievement(
     "Speed Baking V",
     "Bake 1M cookies in <b>on/under 3m 46s</b>.<q>Like heres the thing, i dont know if your cheating or not, but if you are not cheating, go touch some grass or join Speedrun.com.</q>",
-    [0, 1],
+    [1, 0],
     "shadow",
     30600.097,
     "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion/assets/spritesheet.png"
