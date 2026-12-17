@@ -40,9 +40,6 @@ function applySavedData(data) {
   if (data.achievements && window.JRM_EGE_Modules.loadAchievements) {
     window.JRM_EGE_Modules.loadAchievements(data.achievements);
   }
-  if (data.heavenlyUpgrades && window.JRM_EGE_Modules.heavenlyUpgrades?.load) {
-    window.JRM_EGE_Modules.heavenlyUpgrades.load(data.heavenlyUpgrades);
-  }
 }
 
 // Register synchronously right away so Game.LoadSave ALWAYS triggers load(str)!
@@ -56,15 +53,12 @@ Game.registerMod("jrm_ege", {
       Game.Notify("Warning!", warningMsg, [1, 7], 12);
     }
 
-    loadScriptsInParallel(["achievements.js", "newsTickers.js", "heavenlyUpgrades.js"], function () {
+    loadScriptsInParallel(["achievements.js", "newsTickers.js"], function () {
       if (window.JRM_EGE_Modules.initAchievements) {
         window.JRM_EGE_Modules.initAchievements(modInstance);
       }
       if (window.JRM_EGE_Modules.initNewsTickers) {
         window.JRM_EGE_Modules.initNewsTickers(modInstance);
-      }
-      if (window.JRM_EGE_Modules.heavenlyUpgrades?.init) {
-        window.JRM_EGE_Modules.heavenlyUpgrades.init();
       }
 
       // Now that all modules exist, apply any save data that arrived earlier!
@@ -79,9 +73,6 @@ Game.registerMod("jrm_ege", {
       achievements: window.JRM_EGE_Modules.saveAchievements
         ? window.JRM_EGE_Modules.saveAchievements()
         : (pendingSaveData?.achievements || {}),
-      heavenlyUpgrades: window.JRM_EGE_Modules.heavenlyUpgrades?.save
-        ? window.JRM_EGE_Modules.heavenlyUpgrades.save()
-        : (pendingSaveData?.heavenlyUpgrades || {})
     });
   },
 
