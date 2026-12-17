@@ -12,6 +12,12 @@ And **MORE** Soon!
 
 ## Changelog
 
+### 0.0.6
+- Oops, i might've skipped a number
+- Replaced some RM/EGE achievements with custom icnos
+- Made a loophole (because i cant replace existing PNG spritesheets)
+- more achievements soon
+
 ### 0.0.4
 - Fixed loading mod
 - Added more achievements
