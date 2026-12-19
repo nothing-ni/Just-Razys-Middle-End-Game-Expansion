@@ -1,4 +1,5 @@
 window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
+//suddenly, most of the achievements disappeared, im looking to adding them back, so stay tuned
 
 (function () {
   const STORAGE_KEY = 'JRM_EGE_Achievements_Backup';
@@ -56,7 +57,56 @@ window.JRM_EGE_Modules = window.JRM_EGE_Modules || {};
   clearBackup();
 
   window.JRM_EGE_Modules.initAchievements = function () {
-    // ... all your makeJrmAchievement(...) calls stay exactly the same ...
+    let ccSheet = JRM_EGE.ssVersion
+
+    //normal achievements
+    //with ccSheet
+    makeJrmAchievement(
+      "Oddly Specific",
+      "Have <b>437 or more cookies</b> in your bank.<q>Really? This mod likes the number 437?</q>",
+      [0, 2],
+      "normal",
+      500000.640,
+      ccSheet
+    )
+
+    makeJrmAchievement(
+      "Cursed Fever",
+      "Get a <b>Cursed Finger</b> effect. <q>If ya' symptoms persist, consult your doctor.</q>",
+      [2, 1],
+      "normal",
+      19990.596,
+      ccSheet
+    )
+
+    makeJrmAchievement(
+      "Tabloid Addiction+",
+      "Click the <b>news ticker 100 times.</b><q>Page 10: Local baker describes news ticker as YouTube, scientists agree, YouTube disagrees.</q>",
+      [1, 1],
+      "normal",
+      11000.244,
+      ccSheet
+    )
+
+    makeJrmAchievement(
+      "Doomscroller",
+      "Click the <b>news ticker 200 tiems.</b><q>I dont even think theres a scrolling mechanic, maybe its more like click-clicking?</q>",
+      [2, 1],
+      "normal",
+      11000.245,
+      ccSheet
+    )
+
+    //without ccSheet
+    makeJrmAchievement(
+      "Breaking News!",
+      "Read a news ticker message from <b>Razy's Middle/End Game Expansion.</b><q>I dont really know if your here because of the News Expansion mod or just for the Middle/End Game expansions.</q>",
+      [27, 7],
+      "normal,"
+      11000.539,
+    )
+
+    
 
     // Also wipe custom achievements when the player does a Hard Reset (Wipe Save)
     if (!Game._jrmHardResetHooked && typeof Game.HardReset === 'function') {
