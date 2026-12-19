@@ -5,6 +5,7 @@ const baseUrl = "https://nothing-ni.github.io/Razys-Middle-End-Game-Expansion";
 var JRM_EGE = {
   baseUrl: baseUrl,
   branch: "Main-",
+  ssVersion: "0.0.6",
   version: "0.0.6",
 };
 
@@ -43,47 +44,56 @@ function applySavedData(data) {
   }
 }
 
-// Register synchronously right away so Game.LoadSave ALWAYS triggers load(str)!
-Game.registerMod("jrm_ege", {
-  init: function () {
-    const modInstance = this;
+if (window.JRM_EGE_LOADED) {
+  console.warn("[JRM_EGE] Already loaded.");
+} else {
+  window.JRM_EGE_LOADED = true;
 
-    if (Game.version !== LastCompatibleVersion) {
-      const warningMsg = `This version of JRM/EGE might be unstable, since you're playing on version ${Game.version}. Version ${LastCompatibleVersion} is the most stable. Use this at your own risk—bugs, shifts, or something else might happen...`;
-      console.warn(`WARNING: ${warningMsg}`);
-      Game.Notify("Warning!", warningMsg, [1, 7], 12);
-    }
+  // Register synchronously right away so Game.LoadSave ALWAYS triggers load(str)!
+  Game.registerMod("jrm_ege", {
+    init: function () {
+      const modInstance = this;
 
-    loadScriptsInParallel(["achievements.js", "newsTickers.js"], function () {
-      if (window.JRM_EGE_Modules.initAchievements) {
-        window.JRM_EGE_Modules.initAchievements(modInstance);
+      if (Number(Game.version) !== LastCompatibleVersion) {
+        const warningMsg = `This version of JRM/EGE might be unstable, since you're playing on version ${Game.version}. Version ${LastCompatibleVersion} is the most stable. Use this at your own risk—bugs, shifts, or something else might happen...`;
+        console.warn(`WARNING: ${warningMsg}`);
+        Game.Notify("Warning!", warningMsg, [1, 7], 12);
+      } else {
+        console.log(`Loaded JRM_EGE, version ${JRM_EGE.version}`);
       }
-      if (window.JRM_EGE_Modules.initNewsTickers) {
-        window.JRM_EGE_Modules.initNewsTickers(modInstance);
-      }
 
-      // Now that all modules exist, apply any save data that arrived earlier!
-      if (pendingSaveData) {
+      loadScriptsInParallel(["achievements.js", "newsTickers.js"], function () {
+        if (window.JRM_EGE_Modules.initAchievements) {
+          window.JRM_EGE_Modules.initAchievements(modInstance);
+        }
+        if (window.JRM_EGE_Modules.initNewsTickers) {
+          window.JRM_EGE_Modules.initNewsTickers(modInstance);
+        }
+
+        // Apply any save data that arrived before the modules finished loading
+        if (pendingSaveData) {
+          applySavedData(pendingSaveData);
+          pendingSaveData = null; // Clear so it can't leak into a later reset/import
+        }
+      });
+    },
+
+    save: function () {
+      return JSON.stringify({
+        achievements: window.JRM_EGE_Modules.saveAchievements
+          ? window.JRM_EGE_Modules.saveAchievements()
+          : (pendingSaveData?.achievements || {}),
+      });
+    },
+
+    load: function (str) {
+      if (!str) return;
+      try {
+        pendingSaveData = JSON.parse(str);
         applySavedData(pendingSaveData);
+      } catch (e) {
+        console.error("[JRM_EGE] Error loading mod save:", e);
       }
-    });
-  },
-
-  save: function () {
-    return JSON.stringify({
-      achievements: window.JRM_EGE_Modules.saveAchievements
-        ? window.JRM_EGE_Modules.saveAchievements()
-        : (pendingSaveData?.achievements || {}),
-    });
-  },
-
-  load: function (str) {
-    if (!str) return;
-    try {
-      pendingSaveData = JSON.parse(str);
-      applySavedData(pendingSaveData);
-    } catch (e) {
-      console.error("[JRM_EGE] Error loading mod save:", e);
     }
-  }
-});
+  });
+}
